@@ -1,6 +1,6 @@
 # Thesis Studio MVP acceptance checkpoint
 
-Updated: 29 October 2026. Release commit `59e362cbc320f1da4df9953d86bf4f142f17bacf` is on `main`; it builds on preserved page-budget candidate `503125465ff8b6a3b3cc7c0ac94e852755bf6e0f`.
+Updated: 23 December 2026. Security maintenance commit `8da3f06f2a00a9bd4b004abd68964064285ec0e4` is on `main`; it builds on the previously released MVP checkpoint `f83ce13b415003a7a12563b702595b1e2ba66fbe`.
 
 ## Security maintenance candidate — 23 December 2026
 
@@ -8,7 +8,7 @@ The production build completed compilation but then failed closed because Next.j
 
 Verification: the installed framework reports 16.5.3; `npm test` passes **98/98**, including both synthetic full-workflow demonstrations and the new-topic workflow; `npm run typecheck` passes; and the complete Eve + Next production build passes. The earlier 16.4.2 build failure is the before-change regression evidence. `npm audit --omit=dev` no longer reports the seven Next.js advisories, but still reports **11 pre-existing findings** in other direct and transitive dependencies. Those need a separately bounded compatibility upgrade and are not silently treated as resolved here. Browser interaction was not repeated because this candidate has no researcher-facing UI or state change.
 
-No main-branch commit, CI result, or deployment is claimed for this candidate until publication and remote checks complete.
+Release evidence: [GitHub Actions run 51358660758](https://github.com/d4kash/thesis/actions/runs/51358660758) passed for `8da3f06`; Vercel production deployment `dpl_2tUkw3PRy5L1bHQ2WNtvyYAaBuAz` reached **READY** for the same commit. A browser smoke check on the public production alias loaded the workspace, switched to each synthetic demo and back, and found no application-origin console errors. This confirms the dependency-only release path, not the still-pending full researcher browser workflow below.
 
 **Page-budget persistence and result-link recheck are released to main and deployed to Vercel. Complete MVP sign-off remains pending only on browser interaction verification.** No AWS resources, new paid services, or paid AI calls were used. `AWS_FREE_TIER_PILOT.md` and hosting settings are unchanged.
 
