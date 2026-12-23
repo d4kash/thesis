@@ -2,7 +2,15 @@
 
 Updated: 29 October 2026. Release commit `59e362cbc320f1da4df9953d86bf4f142f17bacf` is on `main`; it builds on preserved page-budget candidate `503125465ff8b6a3b3cc7c0ac94e852755bf6e0f`.
 
-**Page-budget persistence and result-link recheck are released to main and deployed to Vercel. Complete MVP sign-off remains pending only on browser interaction verification.** No AWS resources, new paid services, or paid AI calls were used. `AWS_FREE_TIER_PILOT.md`, dependencies and hosting settings are unchanged.
+## Security maintenance candidate — 23 December 2026
+
+The production build completed compilation but then failed closed because Next.js 16.4.2 is covered by published security advisories. This candidate upgrades only Next.js to 16.5.3, refreshes its lockfile-resolved packages, and records the framework's security-upgrade mode. It does not change research data, local storage, imports, source verification, generated text, external calls, or hosting settings.
+
+Verification: the installed framework reports 16.5.3; `npm test` passes **98/98**, including both synthetic full-workflow demonstrations and the new-topic workflow; `npm run typecheck` passes; and the complete Eve + Next production build passes. The earlier 16.4.2 build failure is the before-change regression evidence. `npm audit --omit=dev` no longer reports the seven Next.js advisories, but still reports **11 pre-existing findings** in other direct and transitive dependencies. Those need a separately bounded compatibility upgrade and are not silently treated as resolved here. Browser interaction was not repeated because this candidate has no researcher-facing UI or state change.
+
+No main-branch commit, CI result, or deployment is claimed for this candidate until publication and remote checks complete.
+
+**Page-budget persistence and result-link recheck are released to main and deployed to Vercel. Complete MVP sign-off remains pending only on browser interaction verification.** No AWS resources, new paid services, or paid AI calls were used. `AWS_FREE_TIER_PILOT.md` and hosting settings are unchanged.
 
 ## Capability in this candidate
 
@@ -60,3 +68,4 @@ Complete the researcher browser flow (topic, synopsis revision, authorised notes
 3. Choose a page target in the long-form plan. Confirm the local save status; the target also belongs to the backup.
 4. Record proposed methods and safeguards. Add result records only when genuine direct evidence exists; missing findings remain explicit. After changing supporting records or links, re-check the result before selecting verified again.
 5. Save a backup and download the working draft plus supervisor packet. The packet includes the matching chapter budget and unresolved review items, not a completed or approved thesis.
+
